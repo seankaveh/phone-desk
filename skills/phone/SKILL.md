@@ -44,7 +44,27 @@ Never send a path, a localhost link, a diff or a "check the preview". Send the t
 
 ## By kind of work
 
-Pick the format that lets them judge the work in one glance.
+Pick the format that lets them judge the work in one glance. At a desk they'd open the tool and look for
+themselves; on a phone the agent brings the one view that settles it.
+
+### Marketing and sales
+
+- **Copy (posts, emails, messages, landing text).** Put the full text in the question card, not a file. Label
+  the variants and give each one's length when there's a limit. When the look matters (a social post, an email
+  in an inbox), also send a screenshot of it rendered the way it will appear.
+- **Outreach and anything sent on their behalf.** One approval card per send, with the recipient, the channel,
+  the exact text and the recommended choice. Nothing that requires them to open a CRM or an inbox to understand
+  it.
+
+### Planning and strategy
+
+- **Lead with the decision.** The recommendation and what it trades off, in a few lines, then one question at a
+  time. The full plan or doc goes as a link or attachment they can read later, and waits for `/desk` if it needs
+  real markup.
+- **Data and analysis.** One chart as an image, with the takeaway as its title. A table only if it fits a phone
+  screen (about three columns and ten rows).
+
+### Feature and UI work
 
 - **UI and product changes.** Crop close to what changed, with enough of the page around it to judge it in
   context: a phone screen can't read a full desktop page. Send the before and after at the same crop, side by
@@ -52,24 +72,17 @@ Pick the format that lets them judge the work in one glance.
   when the change touches it. Number the rounds ("Round 3") so feedback maps to a version. When several screens
   changed, send one contact sheet. Capture headless (Playwright or the project's own capture script) instead of
   taking over a browser tab someone might be using.
+- **Code.** No diffs, no stack traces. One line on what changed and why, then whatever proves it works: captures,
+  a test summary ("212 passed"), a preview link or CI status.
+
+### Creative, animation and motion
+
+- **Images.** Send a contact sheet of the variants first, then the winner at full size. Zoom in on anything the
+  user will want to check up close (logos, text in the image, product labels, hands and faces) and send that
+  crop too.
 - **Motion, animation and video.** Record it. Send the clip at normal speed, plus a slowed-down copy (0.25x)
   when timing or easing is the question. Put variants in one labeled grid video, or one clip each, so the answer
   can be "B, but faster". For a long edit, send the 10 seconds around the change, with the timestamp.
-- **Copy (posts, emails, messages, landing text).** Put the full text in the question card, not a file. Label
-  the variants and give each one's length when there's a limit. When the look matters (a social post, an email
-  in an inbox), also send a screenshot of it rendered the way it will appear.
-- **Images and creative.** Send a contact sheet of the variants first, then the winner at full size. Zoom in on
-  anything the user will want to check up close (logos, text in the image, product labels, hands and faces) and
-  send that crop too.
-- **Sales, outreach and anything sent on their behalf.** One approval card per send, with the recipient, the
-  channel, the exact text and the recommended choice. Nothing that requires them to open a CRM or an inbox to
-  understand it.
-- **Data and analysis.** One chart as an image, with the takeaway as its title. A table only if it fits a phone
-  screen (about three columns and ten rows).
-- **Code.** No diffs, no stack traces. One line on what changed and why, then whatever proves it works: captures,
-  a test summary ("212 passed"), a preview link or CI status.
-- **Docs and long reads.** A five-line summary in the message, with the full document as a link or attachment
-  they can open later.
 
 ## Dictation
 

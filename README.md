@@ -12,11 +12,15 @@ path, which is useless on a phone. So I wrote two small skills:
 - **`/desk`** ends it. The agent hands me what it held, most urgent first, and sets each item up so it takes one
   action.
 
-It's simple, but I've tuned it around the different kinds of work I hand an agent: UI changes (before and after
-at the same crop), animation (a slowed-down copy to judge timing), copy (the full text right in the question
-card), images (labeled contact sheets plus close-ups of logos and text), outreach (one approval card per send),
-data (one chart) and code (no diffs, just proof it works). It also expects dictation, since a lot of what I send
-from my phone is spoken.
+It's simple, but I've tuned it around the four kinds of work I hand an agent:
+
+- **Marketing and sales:** the full copy right in the question card, and one approval card per send.
+- **Planning and strategy:** the decision and the recommendation first, the full doc later.
+- **Feature and UI work:** before and after at the same crop, numbered by round, and no diffs.
+- **Creative, animation and motion:** labeled contact sheets, close-ups of logos and text, and a slowed-down clip
+  to judge timing.
+
+It also expects dictation, since a lot of what I send from my phone is spoken.
 
 ## Install
 
