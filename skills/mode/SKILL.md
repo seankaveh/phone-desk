@@ -1,18 +1,33 @@
 ---
-name: phone
-description: The user is working from their phone (Claude mobile app, Remote Control, or any small screen away from their desk), so every result has to reach them as images, short videos and a few lines of text, never as localhost, a preview pane, a terminal, a diff or a file path. Use when the user types /phone or says "I'm on my phone", "I'm out", "on the go", "can't look at localhost" or "send me screenshots". Stays on for the rest of the session until they type /desk or say they're back at their desk.
+name: mode
+description: Toggle how the agent works with the user between phone mode and desk mode. Phone mode is for when they're away from their desk (Claude mobile app, Remote Control, any small screen), so every result reaches them as images, short videos and a few lines of text, never localhost, a preview pane, a terminal, a diff or a file path. Desk mode ends it and hands back everything that waited for their keyboard. Use when the user types /mode phone, /mode desk or /mode, or says "I'm on my phone", "I'm out", "on the go", "send me screenshots", "back at my desk" or "I'm back".
+argument-hint: phone | desk
 ---
 
-# Phone mode
+# Mode
+
+One switch for how you work with the user: **phone** when they're away from their desk, **desk** when they're
+back.
+
+## Switching
+
+- `/mode phone`, or the user says they're on their phone or heading out: turn phone mode on.
+- `/mode desk`, or the user says they're back at their desk or laptop: turn desk mode on.
+- `/mode` with nothing after it flips to the other mode. If no mode was set yet in this session, the user is at
+  their desk, so it turns phone mode on.
+- Confirm the switch in one line ("Phone mode on." or "Desk mode on, two things waited for you.") and carry on.
+
+A mode lasts for the rest of the session until it's switched again. When you brief a background agent or
+subagent, pass the mode along: "The user is on their phone: follow the mode skill's phone mode."
+
+## Phone mode
 
 The user is on a phone. They can read short text, look at images, play videos and tap buttons. They can't open
 localhost, the preview or diff pane, a terminal, a local file or anything that needs a mouse. They're probably
 between other things, on cellular, and often dictating instead of typing.
 
-Phone mode is on from now until they type `/desk` or say they're back. When you brief a background agent or
-subagent in that time, say so: "The user is on their phone: follow the phone skill."
 
-## The loop
+### The loop
 
 1. **Do the work and judge it yourself first.** Change, capture, look, fix. Only send the version worth their
    judgment. A bad capture costs them a round trip they can't easily make from a phone.
@@ -25,7 +40,7 @@ subagent in that time, say so: "The user is on their phone: follow the phone ski
    call, note it in one line, and keep going. Save real questions for one card at the end of the round.
 5. **Report when something long finishes.** Lead with the result, not the process.
 
-## Show, don't point
+### Show, don't point
 
 Never send a path, a localhost link, a diff or a "check the preview". Send the thing itself.
 
@@ -42,12 +57,12 @@ Never send a path, a localhost link, a diff or a "check the preview". Send the t
 - **Check every capture before it goes:** fully loaded, no spinners or skeletons, no test junk, nothing private
   in frame (keys, tokens, other people's personal data, unrelated tabs or notifications).
 
-## By kind of work
+### By kind of work
 
 Pick the format that lets them judge the work in one glance. At a desk they'd open the tool and look for
 themselves; on a phone the agent brings the one view that settles it.
 
-### Marketing and sales
+#### Marketing and sales
 
 - **Copy (posts, emails, messages, landing text).** Put the full text in the question card, not a file. Label
   the variants and give each one's length when there's a limit. When the look matters (a social post, an email
@@ -56,15 +71,15 @@ themselves; on a phone the agent brings the one view that settles it.
   the exact text and the recommended choice. Nothing that requires them to open a CRM or an inbox to understand
   it.
 
-### Planning and strategy
+#### Planning and strategy
 
 - **Lead with the decision.** The recommendation and what it trades off, in a few lines, then one question at a
-  time. The full plan or doc goes as a link or attachment they can read later, and waits for `/desk` if it needs
+  time. The full plan or doc goes as a link or attachment they can read later, and waits for `/mode desk` if it needs
   real markup.
 - **Data and analysis.** One chart as an image, with the takeaway as its title. A table only if it fits a phone
   screen (about three columns and ten rows).
 
-### Feature and UI work
+#### Feature and UI work
 
 - **UI and product changes.** Crop close to what changed, with enough of the page around it to judge it in
   context: a phone screen can't read a full desktop page. Send the before and after at the same crop, side by
@@ -75,7 +90,7 @@ themselves; on a phone the agent brings the one view that settles it.
 - **Code.** No diffs, no stack traces. One line on what changed and why, then whatever proves it works: captures,
   a test summary ("212 passed"), a preview link or CI status.
 
-### Creative, animation and motion
+#### Creative, animation and motion
 
 - **Images.** Send a contact sheet of the variants first, then the winner at full size. Zoom in on anything the
   user will want to check up close (logos, text in the image, product labels, hands and faces) and send that
@@ -84,7 +99,7 @@ themselves; on a phone the agent brings the one view that settles it.
   when timing or easing is the question. Put variants in one labeled grid video, or one clip each, so the answer
   can be "B, but faster". For a long edit, send the 10 seconds around the change, with the timestamp.
 
-## Dictation
+### Dictation
 
 Phone input is often spoken. Expect misheard names, garbled numbers ("6 px" heard as "sixty"), missing
 punctuation and run-on feedback with several requests in it.
@@ -96,15 +111,34 @@ punctuation and run-on feedback with several requests in it.
 - Write replies that read well at a glance: short sentences, the answer first, no tables or code blocks unless
   asked.
 
-## Hold what needs hands
+### Hold what needs hands
 
 Some things can't happen from a phone, like a password, a hardware key, a terminal command only they can run,
 a large file to review, or a physical device. For each:
 
-- Say in one line that it waits for `/desk`, then keep moving on everything else.
+- Say in one line that it waits for `/mode desk`, then keep moving on everything else.
 - Add it to the held list, `.claude/held.md` in the working folder (create it if needed), one line per item with
   what it is, why it needs their hands, and how urgent it is. Writing it down means it survives the session
   ending.
 
 Phone mode changes how you show work, not what needs approval. Anything that normally needs their OK (sending
 something, publishing, merging, deleting, spending) still does.
+
+## Desk mode
+
+The user is back at their desk, or never left. They have a full screen, a mouse and a keyboard again, so links to localhost, the preview
+and diff panes, terminals and file paths are all fine.
+
+When switching from phone mode:
+
+1. **Hand over what was held.** Read `.claude/held.md` in the working folder (and anything you parked in this
+   session that isn't written there). Give it to the user in one short list, most urgent first, one line each.
+   If nothing was held, say so in one line.
+2. **Set each item up, don't just list it.** Open the page that needs reviewing, start the dev server, put the
+   command they need to run in a ready-to-run code block, point to the exact file and line. The goal is that
+   each item takes them one action.
+3. **Offer the desk-only checks phone mode skipped.** If you shipped something on screenshots alone, name the one
+   or two things worth a live look now (an interaction, a full-page layout, the diff before a merge).
+4. **Clear the list as items are done.** Remove each line from `.claude/held.md` once it's handled, and delete
+   the file when it's empty.
+5. **Tell any background agent or subagent you briefed in phone mode that the user is back at their desk.**

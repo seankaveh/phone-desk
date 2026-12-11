@@ -1,7 +1,7 @@
 {
   "name": "phone-desk",
   "version": "0.1.0",
-  "description": "Two commands for working with Claude Code from your phone: /phone switches every result to screenshots, short videos and one-tap decisions, and /desk hands back everything that waited for your keyboard.",
+  "description": "One toggle for working with Claude Code from your phone: /mode phone switches every result to screenshots, short videos and one-tap decisions, and /mode desk hands back everything that waited for your keyboard.",
   "author": { "name": "Sean Gartland" },
   "license": "MIT",
   "keywords": ["mobile", "remote-control", "workflow", "skills"]

@@ -5,7 +5,7 @@
     {
       "name": "phone-desk",
       "source": "./",
-      "description": "/phone and /desk: work with Claude Code from your phone, then pick up at your desk."
+      "description": "/mode phone and /mode desk: work with Claude Code from your phone, then pick up at your desk."
     }
   ]
 }

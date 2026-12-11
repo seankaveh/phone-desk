@@ -4,12 +4,12 @@ I do a lot of my work with Claude Code from my phone. I'm on the way to a meetin
 sessions keep running on my Mac, and I drive them from the Claude app over Remote Control.
 
 That only works if the agent knows where I am. Out of the box it'll happily send me a localhost link or a file
-path, which is useless on a phone. So I wrote two small skills:
+path, which is useless on a phone. So I wrote a small skill that works like a toggle:
 
-- **`/phone`** tells every session I'm away from my desk. Results come back as close-up screenshots, short videos
+- **`/mode phone`** tells every session I'm away from my desk. Results come back as close-up screenshots, short videos
   and a few lines of text, and decisions come as one-tap question cards with the recommended option first.
   Anything that needs my hands gets written down and waits.
-- **`/desk`** ends it. The agent hands me what it held, most urgent first, and sets each item up so it takes one
+- **`/mode desk`** ends it. The agent hands me what it held, most urgent first, and sets each item up so it takes one
   action.
 
 It's simple, but I've tuned it around the four kinds of work I hand an agent:
@@ -31,16 +31,16 @@ As a plugin:
 /plugin install phone-desk@phone-desk
 ```
 
-Or copy the two folders in `skills/` into `~/.claude/skills/`.
+Or copy `skills/mode` into `~/.claude/skills/`.
 
-Then type `/phone` when you leave your desk and `/desk` when you're back. You can also just say "I'm on my phone".
+Then type `/mode phone` when you leave your desk and `/mode desk` when you're back. `/mode` on its own flips between
+them, and you can also just say "I'm on my phone" or "I'm back".
 
 ## What's inside
 
-- `skills/phone/SKILL.md`: the phone-mode rules, organized by kind of work
-- `skills/desk/SKILL.md`: the handoff back to your desk
-- `skills/phone/scripts/contact-sheet.py`: tiles images into one labeled sheet (needs Pillow)
-- `skills/phone/scripts/to-phone-mp4.sh`: turns any recording into a small MP4 that plays inline on iOS (needs
+- `skills/mode/SKILL.md`: the switch, phone mode organized by kind of work, and the handoff back to desk mode
+- `skills/mode/scripts/contact-sheet.py`: tiles images into one labeled sheet (needs Pillow)
+- `skills/mode/scripts/to-phone-mp4.sh`: turns any recording into a small MP4 that plays inline on iOS (needs
   ffmpeg)
 
 Held items go in `.claude/held.md` in your project, so they survive a session ending. You may want to add it to
