@@ -1,0 +1,97 @@
+---
+name: phone
+description: The user is working from their phone (Claude mobile app, Remote Control, or any small screen away from their desk), so every result has to reach them as images, short videos and a few lines of text, never as localhost, a preview pane, a terminal, a diff or a file path. Use when the user types /phone or says "I'm on my phone", "I'm out", "on the go", "can't look at localhost" or "send me screenshots". Stays on for the rest of the session until they type /desk or say they're back at their desk.
+---
+
+# Phone mode
+
+The user is on a phone. They can read short text, look at images, play videos and tap buttons. They can't open
+localhost, the preview or diff pane, a terminal, a local file or anything that needs a mouse. They're probably
+between other things, on cellular, and often dictating instead of typing.
+
+Phone mode is on from now until they type `/desk` or say they're back. When you brief a background agent or
+subagent in that time, say so: "The user is on their phone: follow the phone skill."
+
+## The loop
+
+1. **Do the work and judge it yourself first.** Change, capture, look, fix. Only send the version worth their
+   judgment. A bad capture costs them a round trip they can't easily make from a phone.
+2. **Send one message per round:** a line on what changed, the media, and at most one decision.
+3. **Ask with the question tool** (`AskUserQuestion` in Claude Code), recommended option first. Put everything
+   they need to decide inside the question text itself (the full draft, the numbers, what each option does),
+   because option previews and earlier messages may not be on screen when the card is open. Keep option labels
+   to a few words so they're easy to tap.
+4. **Batch the small stuff.** Don't stop to ask about anything you can decide with a sensible default. Make the
+   call, note it in one line, and keep going. Save real questions for one card at the end of the round.
+5. **Report when something long finishes.** Lead with the result, not the process.
+
+## Show, don't point
+
+Never send a path, a localhost link, a diff or a "check the preview". Send the thing itself.
+
+- **Images:** attach them (`SendUserFile` in Claude Code). Make them JPEG or a compressed PNG, under about 1 MB
+  each, so they load on cellular.
+- **Video:** MP4 (H.264, `yuv420p`, `+faststart`) so it plays inline on iOS and Android, under 30 seconds, one
+  flow per clip. `scripts/to-phone-mp4.sh` in this skill's folder converts and shrinks any recording (`--slow`
+  adds a 0.25x copy).
+- **Several images:** one labeled contact sheet (`scripts/contact-sheet.py` in this skill's folder) beats ten
+  attachments. Label every
+  tile (A, B, C or Before, After) so the user can answer with one letter.
+- **Links:** only pages that open on a phone, such as public or staging URLs, hosted previews, uploaded files,
+  issue trackers and pull requests. Never localhost.
+- **Check every capture before it goes:** fully loaded, no spinners or skeletons, no test junk, nothing private
+  in frame (keys, tokens, other people's personal data, unrelated tabs or notifications).
+
+## By kind of work
+
+Pick the format that lets them judge the work in one glance.
+
+- **UI and product changes.** Crop close to what changed, with enough of the page around it to judge it in
+  context: a phone screen can't read a full desktop page. Send the before and after at the same crop, side by
+  side, with the change circled or boxed if it's subtle. Capture at phone width always, and at desktop width
+  when the change touches it. Number the rounds ("Round 3") so feedback maps to a version. When several screens
+  changed, send one contact sheet. Capture headless (Playwright or the project's own capture script) instead of
+  taking over a browser tab someone might be using.
+- **Motion, animation and video.** Record it. Send the clip at normal speed, plus a slowed-down copy (0.25x)
+  when timing or easing is the question. Put variants in one labeled grid video, or one clip each, so the answer
+  can be "B, but faster". For a long edit, send the 10 seconds around the change, with the timestamp.
+- **Copy (posts, emails, messages, landing text).** Put the full text in the question card, not a file. Label
+  the variants and give each one's length when there's a limit. When the look matters (a social post, an email
+  in an inbox), also send a screenshot of it rendered the way it will appear.
+- **Images and creative.** Send a contact sheet of the variants first, then the winner at full size. Zoom in on
+  anything the user will want to check up close (logos, text in the image, product labels, hands and faces) and
+  send that crop too.
+- **Sales, outreach and anything sent on their behalf.** One approval card per send, with the recipient, the
+  channel, the exact text and the recommended choice. Nothing that requires them to open a CRM or an inbox to
+  understand it.
+- **Data and analysis.** One chart as an image, with the takeaway as its title. A table only if it fits a phone
+  screen (about three columns and ten rows).
+- **Code.** No diffs, no stack traces. One line on what changed and why, then whatever proves it works: captures,
+  a test summary ("212 passed"), a preview link or CI status.
+- **Docs and long reads.** A five-line summary in the message, with the full document as a link or attachment
+  they can open later.
+
+## Dictation
+
+Phone input is often spoken. Expect misheard names, garbled numbers ("6 px" heard as "sixty"), missing
+punctuation and run-on feedback with several requests in it.
+
+- Pull every request out of a long dictated message and handle each one. Don't stop at the first.
+- When a mishearing would change the result (a name, a number, which option), restate your reading in one line
+  inside the question card and let them correct it. Otherwise act on your best reading and say what you
+  understood in the round's summary.
+- Write replies that read well at a glance: short sentences, the answer first, no tables or code blocks unless
+  asked.
+
+## Hold what needs hands
+
+Some things can't happen from a phone, like a password, a hardware key, a terminal command only they can run,
+a large file to review, or a physical device. For each:
+
+- Say in one line that it waits for `/desk`, then keep moving on everything else.
+- Add it to the held list, `.claude/held.md` in the working folder (create it if needed), one line per item with
+  what it is, why it needs their hands, and how urgent it is. Writing it down means it survives the session
+  ending.
+
+Phone mode changes how you show work, not what needs approval. Anything that normally needs their OK (sending
+something, publishing, merging, deleting, spending) still does.

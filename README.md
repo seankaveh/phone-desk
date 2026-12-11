@@ -1,0 +1,48 @@
+# phone-desk
+
+I do a lot of my work with Claude Code from my phone. I'm on the way to a meeting or at the park with my kid, the
+sessions keep running on my Mac, and I drive them from the Claude app over Remote Control.
+
+That only works if the agent knows where I am. Out of the box it'll happily send me a localhost link or a file
+path, which is useless on a phone. So I wrote two small skills:
+
+- **`/phone`** tells every session I'm away from my desk. Results come back as close-up screenshots, short videos
+  and a few lines of text, and decisions come as one-tap question cards with the recommended option first.
+  Anything that needs my hands gets written down and waits.
+- **`/desk`** ends it. The agent hands me what it held, most urgent first, and sets each item up so it takes one
+  action.
+
+It's simple, but I've tuned it around the different kinds of work I hand an agent: UI changes (before and after
+at the same crop), animation (a slowed-down copy to judge timing), copy (the full text right in the question
+card), images (labeled contact sheets plus close-ups of logos and text), outreach (one approval card per send),
+data (one chart) and code (no diffs, just proof it works). It also expects dictation, since a lot of what I send
+from my phone is spoken.
+
+## Install
+
+As a plugin:
+
+```
+/plugin marketplace add seankaveh/phone-desk
+/plugin install phone-desk@phone-desk
+```
+
+Or copy the two folders in `skills/` into `~/.claude/skills/`.
+
+Then type `/phone` when you leave your desk and `/desk` when you're back. You can also just say "I'm on my phone".
+
+## What's inside
+
+- `skills/phone/SKILL.md`: the phone-mode rules, organized by kind of work
+- `skills/desk/SKILL.md`: the handoff back to your desk
+- `skills/phone/scripts/contact-sheet.py`: tiles images into one labeled sheet (needs Pillow)
+- `skills/phone/scripts/to-phone-mp4.sh`: turns any recording into a small MP4 that plays inline on iOS (needs
+  ffmpeg)
+
+Held items go in `.claude/held.md` in your project, so they survive a session ending. You may want to add it to
+your `.gitignore`.
+
+Make it yours. The most useful edits are the ones about your own work: where your previews live, how you capture
+your app, what you always want to see before you approve something.
+
+MIT licensed.

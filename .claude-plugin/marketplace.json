@@ -1,0 +1,11 @@
+{
+  "name": "phone-desk",
+  "owner": { "name": "Sean Gartland" },
+  "plugins": [
+    {
+      "name": "phone-desk",
+      "source": "./",
+      "description": "/phone and /desk: work with Claude Code from your phone, then pick up at your desk."
+    }
+  ]
+}
