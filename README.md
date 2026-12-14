@@ -42,11 +42,19 @@ them, and you can also just say "I'm on my phone" or "I'm back".
 - `skills/mode/scripts/contact-sheet.py`: tiles images into one labeled sheet (needs Pillow)
 - `skills/mode/scripts/to-phone-mp4.sh`: turns any recording into a small MP4 that plays inline on iOS (needs
   ffmpeg)
+- `hooks/phone-reminder.sh`: while phone mode is on, adds a one-line reminder to every message you send (short
+  answers, no paths or code, media instead of links), so the agent doesn't drift back to desk-length replies in a
+  long session. The plugin wires it up for you; if you copied the skill by hand, add it as a `UserPromptSubmit`
+  hook in `~/.claude/settings.json`
 
 Held items go in `.claude/held.md` in your project, so they survive a session ending. You may want to add it to
 your `.gitignore`.
 
 Make it yours. The most useful edits are the ones about your own work: where your previews live, how you capture
 your app, what you always want to see before you approve something.
+
+The per-message reminder comes from [afkterm](https://github.com/bborn/afkterm) by Bruno Bornsztein, whose
+hands-free mode adds a short-reply note to everything you say. It's a great way to run Claude Code from your phone
+if you live in iTerm.
 
 MIT licensed.

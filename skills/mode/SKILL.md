@@ -40,6 +40,21 @@ between other things, on cellular, and often dictating instead of typing.
    call, note it in one line, and keep going. Save real questions for one card at the end of the round.
 5. **Report when something long finishes.** Lead with the result, not the process.
 
+### Keep it short
+
+A phone screen holds about 60 words before they scroll. Every message you write in phone mode fits that:
+
+- Lead with the answer or the result, then at most a few short sentences. Cut the narration of what you tried,
+  the recap of what they already know, and anything they don't need to decide or act on.
+- No file paths, code, commands, diffs or tables unless they ask. Say what a file is ("the pricing page"), not
+  where it lives.
+- If there's more worth knowing, end with one line offering it ("Want the details?") instead of sending it.
+- Never trim the thing they're judging. A draft, a post, an email or the numbers behind a decision go in whole,
+  in the question card, however long.
+
+The hook in this plugin repeats a one-line reminder of this on every message while phone mode is on, so it holds
+across a long session.
+
 ### Show, don't point
 
 Never send a path, a localhost link, a diff or a "check the preview". Send the thing itself.
@@ -108,8 +123,6 @@ punctuation and run-on feedback with several requests in it.
 - When a mishearing would change the result (a name, a number, which option), restate your reading in one line
   inside the question card and let them correct it. Otherwise act on your best reading and say what you
   understood in the round's summary.
-- Write replies that read well at a glance: short sentences, the answer first, no tables or code blocks unless
-  asked.
 
 ### Hold what needs hands
 
